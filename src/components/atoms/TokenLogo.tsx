@@ -1,6 +1,7 @@
 'use client'
 
 import { memo } from 'react'
+import Image from 'next/image'
 import { Coins } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -17,6 +18,12 @@ const sizeClasses = {
   lg: 'h-12 w-12 text-lg'
 }
 
+const sizeMap = {
+  sm: 32,
+  md: 40,
+  lg: 48
+}
+
 export const TokenLogo = memo(function TokenLogo({ 
   src, 
   symbol, 
@@ -26,16 +33,20 @@ export const TokenLogo = memo(function TokenLogo({
   if (src) {
     return (
       <div className={cn('relative overflow-hidden rounded-full', sizeClasses[size], className)}>
-        <img 
+        <Image 
           src={src} 
           alt={symbol}
+          width={sizeMap[size]}
+          height={sizeMap[size]}
           className="h-full w-full object-cover"
           onError={(e) => {
-            e.currentTarget.style.display = 'none'
-            e.currentTarget.nextElementSibling?.classList.remove('hidden')
+            const target = e.currentTarget as HTMLImageElement
+            target.style.display = 'none'
+            const fallback = target.nextElementSibling as HTMLElement
+            if (fallback) fallback.style.display = 'flex'
           }}
         />
-        <div className="absolute inset-0 items-center justify-center bg-primary/10 flex">
+        <div style={{ display: 'none' }} className="absolute inset-0 items-center justify-center bg-primary/10 flex">
           <Coins className="h-1/2 w-1/2 text-primary" />
         </div>
       </div>

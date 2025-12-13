@@ -8,7 +8,7 @@ import { PriceDisplay } from '@/components/atoms/PriceDisplay'
 import { PercentageChange } from '@/components/atoms/PercentageChange'
 import { formatNumber, formatAge, truncateAddress } from '@/lib/utils'
 import { useAppSelector } from '@/lib/hooks'
-import { Copy, ExternalLink } from 'lucide-react'
+import { Copy } from 'lucide-react'
 import {
   Tooltip,
   TooltipContent,

@@ -16,7 +16,7 @@ import { StatusBadge } from '@/components/atoms/StatusBadge'
 import { TokenStats } from '@/components/molecules/TokenStats'
 import { Button } from '@/components/ui/button'
 import { ExternalLink, Copy } from 'lucide-react'
-import { truncateAddress, copyToClipboard } from '@/lib/utils'
+import { copyToClipboard } from '@/lib/utils'
 import { useState } from 'react'
 
 interface TokenModalProps {

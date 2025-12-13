@@ -26,11 +26,12 @@ export function useRealtimeTokens() {
     return () => {
       wsRef.current?.disconnect()
     }
-  }, [dispatch])
+  }, [dispatch, tokens.length]) // Fixed dependency
 
   // Update token IDs when they change
   useEffect(() => {
+    if (!wsRef.current) return
     const tokenIds = tokens.map((t) => t.id)
-    wsRef.current?.updateTokenIds(tokenIds)
-  }, [tokens.map(t => t.id).join(',')])
+    wsRef.current.updateTokenIds(tokenIds)
+  }, [tokens]) // This is fine
 }
